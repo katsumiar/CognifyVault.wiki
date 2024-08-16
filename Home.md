@@ -1,0 +1,160 @@
+# CognifyVault Wiki
+
+![image](https://github.com/user-attachments/assets/7f0bd1ad-32ea-4f51-a274-707435fc22bd)
+
+## Introduction
+CognifyVault is a powerful knowledge management and search support tool designed to help users efficiently register, search, and extract information from their knowledge base. Utilizing advanced AI technologies such as OpenAI's API for text summarization and Weaviate for vector searches, CognifyVault provides a seamless experience for managing and retrieving knowledge.
+
+## Features
+- **Knowledge Registration**: Easily register knowledge by entering text directly or uploading `.txt` or `.pdf` files.
+- **Knowledge Extraction**: Ask natural language questions and receive accurate answers based on the registered knowledge.
+- **File Summarization**: Automatically summarize the content of uploaded files using the OpenAI API.
+- **Vector Search**: Leverage Weaviate's vector-based search to quickly find relevant knowledge.
+
+## Setup Steps
+1. **Clone the Repository**
+   Clone the CognifyVault repository to your local machine.
+   ```bash
+   git clone https://github.com/yourusername/cognifyvault.git
+   cd cognifyvault
+   ```
+
+2. **Configure the OpenAI API Key**
+   Open the `Dockerfile` in a text editor and set your OpenAI API key in the `ENV OPENAI_API_KEY=` line.
+   ```Dockerfile
+   ENV OPENAI_API_KEY=your_openai_api_key_here
+   ```
+
+3. **Build the Docker Image**
+   Build the Docker image using Docker Compose.
+   ```bash
+   docker-compose build
+   ```
+
+4. **Start the Application**
+   Start the application in detached mode.
+   ```bash
+   docker-compose up -d
+   ```
+
+5. **Access the Application**
+   Open your web browser and go to `http://127.0.0.1:5000` to access CognifyVault.
+
+## Configuration
+
+### Environment Variables
+CognifyVault uses several environment variables to configure its behavior. These can be set in the `Dockerfile` or through your environment management tool.
+
+#### Essential Variables
+- **`OPENAI_API_KEY`**: The API key used to access OpenAI's API for text summarization.
+- **`WEAVIATE_SERVER`**: The URL of the Weaviate server. Defaults to `http://localhost:8080`.
+- **`ARTICLE_NAME`**: The class name in Weaviate for storing articles. Defaults to `Article`.
+- **`LLM_MODEL`**: The OpenAI model to be used for generating responses. Defaults to `gpt-4o-mini`.
+- **`SUPPORT_LLM_MODEL`**: This is the LLM that supports the LLM_MODEL. Defaults to `gpt-4o-mini`.
+
+#### Optional Variables
+- **`COGNIFY_VAULT_PORT`**: The port on which the CognifyVault application will run. Defaults to `5000`.
+
+## Running the Application
+
+Once you've completed the installation and configuration steps, you can run the application using Docker.
+
+1. **Start the Application**
+   To start the application, navigate to your project directory and run:
+   ```bash
+   docker-compose up -d
+   ```
+
+2. **Stop the Application**
+   To stop the application, run:
+   ```bash
+   docker-compose down
+   ```
+
+3. **Accessing the Application**
+   Open a browser and navigate to `http://127.0.0.1:5000`. The CognifyVault interface should load, where you can start registering and querying knowledge.
+
+4. **First Steps**
+   - **Register Knowledge**: Enter a title and content directly, or upload `.txt` or `.pdf` files.
+   When you upload a file, a summary will be displayed. If there are no issues with the summary, you can proceed to register it as is. This summary will be used for searching.
+   - **Extract Knowledge**: When you ask a question, a search will be conducted based on the content of the question, and a response will be generated based on the registered knowledge.
+
+## Features
+
+### Knowledge Registration
+
+CognifyVault allows users to register knowledge either by manually entering text or by uploading files in `.txt` or `.pdf` format.
+
+#### Manual Entry
+- Navigate to the "Register your knowledge" section on the main page.
+- Enter a title for your knowledge entry.
+- Input the text content directly into the provided text area.
+- Click "Register" to save your knowledge.
+
+#### File Upload
+- Drag and drop the file into the designated area.
+- The file name will appear once uploaded.
+- If the file is in `.txt` or `.pdf` format, the content will be automatically summarized and displayed in the text area.
+- Review the summary, make any necessary edits, and click "Register" to save. This information will be used during searches.
+
+## Knowledge Extraction
+
+With CognifyVault, you can extract relevant information from your knowledge base by asking questions in natural language.
+
+### How It Works
+- Navigate to the "Extract knowledge" section.
+- Type your question or request into the input box.
+- Click "Request" to submit your query.
+- CognifyVault uses Weaviate's vector search to search the registered knowledge and generate responses based on the most relevant information.
+
+### Example Queries
+- "Overview of [topic]"
+- "Summarize information related to [topic] from the meeting minutes"
+- "Organize information about [topic]"
+
+### Tips for Effective Searches
+- Use specific keywords relevant to the content you've registered.
+- Ensure that your queries are clear and concise to get the most accurate responses.
+
+## File Summarization
+
+CognifyVault automatically generates summaries of uploaded files, optimizing them for effective knowledge search.
+
+### Supported File Formats
+- **.txt**: Text files.
+- **.pdf**: PDF files.
+
+## Development
+
+## Code Structure
+
+The CognifyVault project is organized as follows:
+
+- **app.py**: The main application file where the Flask app is defined and routes are set up.
+- **templates/**: Contains the HTML templates rendered by Flask.
+- **static/**: Holds static assets like CSS, JavaScript, and images.
+- **uploaded_files_Article/**: The directory where uploaded files are stored.
+- **Dockerfile**: The Dockerfile for containerizing the application.
+- **docker-compose.yml**: Docker Compose configuration file for managing multi-container setups.
+
+## Key Components
+- **Flask Routes**: Define the endpoints for knowledge registration, extraction, and file management.
+- **Weaviate Integration**: Handles the connection and interaction with the Weaviate server for vector searches.
+- **OpenAI Integration**: Manages the API calls to OpenAI for text summarization and content generation.
+
+## Advanced Topics
+
+### API Integration
+
+CognifyVault integrates with two major APIs: OpenAI and Weaviate.
+
+### OpenAI API
+- **Purpose**: Used for generating text summaries and processing natural language requests.
+- **Endpoint Usage**: The application sends text data to OpenAI's GPT models and receives summarized or generated content in response.
+- **API Key Management**: The API key must be set in the `Dockerfile` or as an environment variable (`OPENAI_API_KEY`).
+
+### Weaviate API
+- **Purpose**: Provides vector-based search capabilities for efficient retrieval of relevant knowledge.
+
+- **Integration**: The app interacts with Weaviate through its REST API to store and search for knowledge objects.
+- **Configuration**: Set the `WEAVIATE_SERVER` environment variable to connect to the appropriate Weaviate instance.
