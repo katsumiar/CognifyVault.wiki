@@ -1,6 +1,6 @@
 # CognifyVault Wiki
 
-![image](https://github.com/user-attachments/assets/7f0bd1ad-32ea-4f51-a274-707435fc22bd)
+![image](https://github.com/user-attachments/assets/913b2c45-54de-489f-a08b-22fcc15eedd6)
 
 ## Introduction
 CognifyVault is a powerful knowledge management and search support tool designed to help users efficiently register, search, and extract information from their knowledge base. Utilizing advanced AI technologies such as OpenAI's API for text summarization and Weaviate for vector searches, CognifyVault provides a seamless experience for managing and retrieving knowledge.
