@@ -172,10 +172,19 @@ With CognifyVault, you can extract relevant information from your knowledge base
 
 CognifyVault automatically generates summaries of uploaded files, optimizing them for effective knowledge search.
 
-### Supported File Formats
-- **.txt**: Text files.
-- **.pdf**: PDF files.
-- **.md**: Markdown Files.
+## Supported File Formats
+- Text Files (`.txt`, `.md`)
+- PDF Files (`.pdf`)
+- Audio Files:
+  - `.mp3`
+  - `.wav`
+  - `.m4a`
+- Video Files:
+  - `.mp4`
+  - `.avi`
+  - `.mov`
+  - `.flv`
+  - `.wmv`
 
 ## Development
 
