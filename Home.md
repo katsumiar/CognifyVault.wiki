@@ -97,12 +97,16 @@ This approach involves multiple invocations of large language models (LLMs), whi
 ### Environment Variables
 CognifyVault uses several environment variables to configure its behavior. These can be set in the `Dockerfile` or through your environment management tool.
 
-#### Essential Variables
-- **`OPENAI_API_KEY`**: The API key used to access OpenAI's API for text summarization.
-- **`WEAVIATE_SERVER`**: The URL of the Weaviate server. Defaults to `http://localhost:8080`.
-- **`ARTICLE_NAME`**: The class name in Weaviate for storing articles. Defaults to `Article`.
-- **`LLM_MODEL`**: The OpenAI model to be used for generating responses. Defaults to `gpt-4o-mini`.
-- **`SUPPORT_LLM_MODEL`**: This is the LLM that supports the LLM_MODEL. Defaults to `gpt-4o-mini`.
+#### Environment Variables
+- `WEAVIATE_SERVER`: The URL for the Weaviate server. Default is `http://weaviate:8080`.
+- `COGNIFY_VAULT_PORT`: The public port number for CognifyVault. Default is `5000`.
+- `ARTICLE_NAME`: The class name used in Weaviate for storing articles. Default is `ArticleV2`.
+- `OPENAI_API_KEY`: The API key for accessing OpenAI services.
+- `LLM_MODEL`: The model used for handling critical tasks. Default is `gpt-4o-mini`.
+- `SUPPORT_LLM_MODEL`: The model used for support tasks. Default is `gpt-4o-mini`.
+- `SPEECH_TO_TEXT_MODEL`: The model used for speech-to-text processing. Default is `whisper-1`.
+- `WEAVIATE_SEARCH_DISTANCE`: Determines the closeness of the match to the search keywords. Default is `0.2`.
+- `WEAVIATE_SEARCH_LIMIT`: Limits the number of references returned in search results. Default is `3`.
 
 #### Optional Variables
 - **`COGNIFY_VAULT_PORT`**: The port on which the CognifyVault application will run. Defaults to `5000`.
