@@ -100,7 +100,7 @@ CognifyVault uses several environment variables to configure its behavior. These
 #### Environment Variables
 - `WEAVIATE_SERVER`: The URL for the Weaviate server. Default is `http://weaviate:8080`.
 - `COGNIFY_VAULT_PORT`: The public port number for CognifyVault. Default is `5000`.
-- `ARTICLE_NAME`: The class name used in Weaviate for storing articles. Default is `ArticleV2`.
+- `ARTICLE_NAMES`: The class name used in Weaviate for storing articles. Default is `ArticleV1_1,ArticleV1_2,ArticleV1_3`.
 - `OPENAI_API_KEY`: The API key for accessing OpenAI services.
 - `LLM_MODEL`: The model used for handling critical tasks. Default is `gpt-4o-mini`.
 - `SUPPORT_LLM_MODEL`: The model used for support tasks. Default is `gpt-4o-mini`.
